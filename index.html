@@ -2,7 +2,7 @@
 <style>html,body{height:100%;margin:0;background:#140e0a;color:#f3e6cc;font:italic 19px/1.4 "Bodoni 72","Didot",Georgia,serif}form{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}input[type=password]{font:18px Georgia,serif;text-align:center;width:min(300px,76vw);padding:11px 16px;border-radius:999px;border:1px solid #fff4dd66;background:#fff4dd12;color:#fff4dd;outline-offset:3px}button{font:inherit;color:#fff4dd;background:#8a2f35;border:0;border-radius:999px;padding:9px 26px 11px;cursor:pointer}label{font-size:15px;opacity:.75}p{margin:0;min-height:1.4em}</style></head>
 <body><form id="f"><p id="m" role="status">A present, with a lock on it</p><input id="p" type="password" autocomplete="current-password" aria-label="Password"><label><input id="r" type="checkbox"> remember on this device</label><button>Open</button></form>
 <script>
-(()=>{const $=i=>document.getElementById(i),F=["present-32-1.bin","present-32-2.bin","present-32-3.bin","present-32-4.bin"],N=35627934,say=t=>{$('m').textContent=t};let got=0,busy=false,load=null;
+(()=>{const $=i=>document.getElementById(i),F=["present-33-1.bin","present-33-2.bin","present-33-3.bin","present-33-4.bin"],N=35629365,say=t=>{$('m').textContent=t};let got=0,busy=false,load=null;
 function fetchAll(){return load??=(async()=>{const u=new Uint8Array(N);await Promise.all(F.map(async(f,i)=>{let at=i*9000000;const r=await fetch(f);if(!r.ok)throw Error('missing');
  const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;u.set(value,at);at+=value.length;got+=value.length;if(busy)say('Unwrapping… '+Math.min(99,Math.floor(got/N*100))+'%')}}));if(got!==N)throw Error('short');return u})()}
 async function go(pw,keep){if(busy)return;
